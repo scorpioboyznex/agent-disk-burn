@@ -1,0 +1,36 @@
+# agent-disk-burn
+
+> Free, open-source, zero-dependency auditor that checks whether your AI
+> coding agent is burning your SSD with runaway log writes. Built after
+> Google Antigravity CLI issue #1641 (Nov-Dec 2026): a background task log
+> rewritten in full ~once a second wrote 287 GB in ~3.5 hours for a 25 MB
+> log. Audits Antigravity, Claude Code, Codex, Cursor, Gemini CLI and
+> OpenCode log/state files, flags hot oversized logs, estimates worst-case
+> rewrite GB/hour, watches live growth, and safely caps stale logs into a
+> dated trash folder with a manifest. Read-only by default.
+
+## Install
+
+curl -fsSL https://raw.githubusercontent.com/scorpioboyznex/agent-disk-burn/main/install.sh | bash
+
+Or download the single file agent_disk_burn.py and run it with Python 3.9+.
+No account, no upload, no telemetry.
+
+## Usage
+
+- `agent-disk-burn` — audit known agent log folders (read-only)
+- `agent-disk-burn --demo` — synthetic burning fixture
+- `agent-disk-burn --watch 60` — sample live log growth for 60 seconds
+- `agent-disk-burn --cap-mb 5` — dry-run plan to move stale logs over 5 MB
+- `agent-disk-burn --cap-mb 5 --apply` — move them to dated trash + manifest
+- `agent-disk-burn --json` — machine-readable; exit 0 COOL, 2 WARM/BURNING
+
+## Facts
+
+- Verdicts: BURNING (hot oversized log being written now), WARM (oversized
+  or active logs), COOL (none found). Hot logs are never capped without
+  --force-hot. The GB/hour figure is a worst-case estimate for the
+  Antigravity full-rewrite pattern, not a device measurement.
+- MIT licensed, built by Scorpio Boyz Nex.
+  Sister tools: clone-guard, model-reclaim, MetaClean, freellmwatch.
+  https://github.com/scorpioboyznex/agent-disk-burn
