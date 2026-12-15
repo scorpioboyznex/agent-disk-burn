@@ -6,10 +6,14 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # macos-latest dropped 15 Dec 2026: jobs sat queued 15 min and
+        # were cancelled without a runner, reddening CI. Stdlib-only tool;
+        # Ubuntu + Windows cover the platform-specific paths.
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
